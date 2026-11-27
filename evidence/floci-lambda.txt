@@ -1,0 +1,11 @@
+$ aws lambda get-function --function-name favorites-alerts-api --query 'Configuration.{Name:FunctionName,Runtime:Runtime,Role:Role,Handler:Handler,MemorySize:MemorySize,Timeout:Timeout,State:State}' --profile floci
+{
+    "Name": "favorites-alerts-api",
+    "Runtime": "nodejs24.x",
+    "Role": "arn:aws:iam::000000000000:role/favorites-alerts-api-role",
+    "Handler": "lambda.handler",
+    "MemorySize": 128,
+    "Timeout": 15,
+    "State": "Active"
+}
+

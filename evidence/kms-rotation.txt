@@ -1,0 +1,16 @@
+$ aws kms describe-key --key-id alias/favorites-alerts --query 'KeyMetadata.{KeyId:KeyId,Arn:Arn,KeyState:KeyState,KeyUsage:KeyUsage,KeySpec:KeySpec,Description:Description,CreationDate:CreationDate}' --profile floci
+{
+    "KeyId": "f1a7cd7e-dc65-4a2c-ab9d-4374a96b02cd",
+    "Arn": "arn:aws:kms:us-east-1:000000000000:key/f1a7cd7e-dc65-4a2c-ab9d-4374a96b02cd",
+    "KeyState": "Enabled",
+    "KeyUsage": "ENCRYPT_DECRYPT",
+    "KeySpec": "SYMMETRIC_DEFAULT",
+    "Description": "Encrypts the favorites-alerts secret and tables",
+    "CreationDate": "2026-11-27T05:34:37+02:00"
+}
+
+$ aws kms get-key-rotation-status --key-id f1a7cd7e-dc65-4a2c-ab9d-4374a96b02cd --profile floci
+{
+    "KeyRotationEnabled": true
+}
+

@@ -1,0 +1,36 @@
+$ npm test 2>&1 | grep -vE '^\s*$' | sed 's/\x1b\[[0-9;]*m//g'
+> favorites-alerts-api@1.0.0 test
+> jest --runInBand
+PASS tests/rateLimit.test.js
+PASS tests/favorites.test.js
+PASS tests/lambda.test.js
+  ● Console
+    console.log
+      GET /api/health 200 1ms
+      at ServerResponse.log (middleware/logger.js:13:13)
+    console.log
+      Alerts queue: 2 messages, 2 alerts created
+      at log (lambda.js:41:13)
+PASS tests/auth.test.js
+PASS tests/security.test.js
+  ● Console
+    console.log
+      GET /ok 200 0ms
+      at ServerResponse.log (middleware/logger.js:13:13)
+    console.log
+      GET /ok 200 0ms
+      at ServerResponse.log (middleware/logger.js:13:13)
+    console.log
+      GET /ok 200 0ms
+      at ServerResponse.log (middleware/logger.js:13:13)
+PASS tests/alertsQueue.test.js
+PASS tests/favoritesService.test.js
+PASS tests/holidays.test.js
+PASS tests/routeEvents.test.js
+PASS tests/alertsService.test.js
+Test Suites: 10 passed, 10 total
+Tests:       92 passed, 92 total
+Snapshots:   0 total
+Time:        5.107 s, estimated 17 s
+Ran all test suites.
+

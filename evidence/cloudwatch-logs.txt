@@ -1,0 +1,16 @@
+$ for i in 1 2 3 4 5; do curl -s -o /dev/null -w "no token request $i: %{http_code}\n" http://04149cf3a7.execute-api.localhost.floci.io:4566/api/favorites; done
+no token request 1: 401
+no token request 2: 401
+no token request 3: 401
+no token request 4: 401
+no token request 5: 401
+
+$ aws logs filter-log-events --log-group-name /aws/lambda/favorites-alerts-api --filter-pattern SECURITY --query 'events[-8:].message' --profile floci
+[
+    "2026-11-27T03:56:53.719Z\t516db319-b57d-4640-ae74-6d3761d1eb2e\tINFO\tSECURITY denied GET /api/favorites status=401 reason=UNAUTHENTICATED user=anonymous",
+    "2026-11-27T03:56:53.787Z\t0a710d94-7e07-4eb0-a2a7-b0c5c998dae5\tINFO\tSECURITY denied GET /api/favorites status=401 reason=UNAUTHENTICATED user=anonymous",
+    "2026-11-27T03:56:53.851Z\tac83ce46-09e4-433c-bf52-bc7cd4dc8197\tINFO\tSECURITY denied GET /api/favorites status=401 reason=UNAUTHENTICATED user=anonymous",
+    "2026-11-27T03:56:53.913Z\tf8b920ba-8379-4366-ba74-427c2bda9aaa\tINFO\tSECURITY denied GET /api/favorites status=401 reason=UNAUTHENTICATED user=anonymous",
+    "2026-11-27T03:56:53.986Z\teaf51d61-69a7-4c23-8e59-4df18888cc43\tINFO\tSECURITY denied GET /api/favorites status=401 reason=UNAUTHENTICATED user=anonymous"
+]
+

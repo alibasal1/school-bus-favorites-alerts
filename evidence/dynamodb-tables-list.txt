@@ -1,0 +1,23 @@
+$ aws dynamodb list-tables --profile floci
+{
+    "TableNames": [
+        "Alerts",
+        "Attendance",
+        "AuditLogs",
+        "Buses",
+        "Favorites",
+        "Holidays",
+        "IdentityClaims",
+        "NotificationOutbox",
+        "ProcessedEvents",
+        "Routes",
+        "Sessions",
+        "Stops",
+        "Students",
+        "TripStops",
+        "Trips",
+        "UserEmails",
+        "Users"
+    ]
+}
+

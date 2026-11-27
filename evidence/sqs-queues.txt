@@ -1,0 +1,20 @@
+$ aws sqs get-queue-attributes --queue-url http://localhost:4566/000000000000/favorites-alerts-queue --attribute-names QueueArn RedrivePolicy VisibilityTimeout MessageRetentionPeriod ApproximateNumberOfMessages --profile floci
+{
+    "Attributes": {
+        "QueueArn": "arn:aws:sqs:us-east-1:000000000000:favorites-alerts-queue",
+        "RedrivePolicy": "{\"deadLetterTargetArn\":\"arn:aws:sqs:us-east-1:000000000000:favorites-alerts-dlq\",\"maxReceiveCount\":\"3\"}",
+        "VisibilityTimeout": "30",
+        "MessageRetentionPeriod": "345600",
+        "ApproximateNumberOfMessages": "0"
+    }
+}
+
+$ aws sqs get-queue-attributes --queue-url http://localhost:4566/000000000000/favorites-alerts-dlq --attribute-names QueueArn MessageRetentionPeriod ApproximateNumberOfMessages --profile floci
+{
+    "Attributes": {
+        "QueueArn": "arn:aws:sqs:us-east-1:000000000000:favorites-alerts-dlq",
+        "MessageRetentionPeriod": "345600",
+        "ApproximateNumberOfMessages": "0"
+    }
+}
+

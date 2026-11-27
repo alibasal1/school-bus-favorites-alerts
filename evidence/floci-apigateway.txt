@@ -1,0 +1,42 @@
+$ aws apigatewayv2 get-apis --query 'Items[].{Name:Name,ApiId:ApiId,Protocol:ProtocolType,Endpoint:ApiEndpoint}' --output table --profile floci
+------------------------------------------------------------------------
+|                                GetApis                               |
++----------+-----------------------------------------------------------+
+|  ApiId   |  04149cf3a7                                               |
+|  Endpoint|  https://04149cf3a7.execute-api.us-east-1.amazonaws.com   |
+|  Name    |  favorites-alerts-http-api                                |
+|  Protocol|  HTTP                                                     |
++----------+-----------------------------------------------------------+
+
+$ aws apigatewayv2 get-routes --api-id 04149cf3a7 --query 'Items[].RouteKey' --output table --profile floci
+------------------------------------
+|             GetRoutes            |
++----------------------------------+
+|  OPTIONS /api/favorites/options  |
+|  GET /api/health                 |
+|  GET /api/holidays               |
+|  OPTIONS /api/alerts/{id}        |
+|  GET /api/favorites              |
+|  DELETE /api/favorites/{id}      |
+|  OPTIONS /api/favorites          |
+|  OPTIONS /api/alerts             |
+|  OPTIONS /api/favorites/{id}     |
+|  PATCH /api/alerts/{id}          |
+|  POST /api/favorites             |
+|  OPTIONS /api/holidays           |
+|  GET /api/favorites/options      |
+|  GET /api/alerts                 |
++----------------------------------+
+
+$ aws apigatewayv2 get-stages --api-id 04149cf3a7 --query 'Items[].{Stage:StageName,AutoDeploy:AutoDeploy,Throttle:DefaultRouteSettings}' --profile floci
+[
+    {
+        "Stage": "$default",
+        "AutoDeploy": true,
+        "Throttle": {
+            "ThrottlingBurstLimit": 20,
+            "ThrottlingRateLimit": 10.0
+        }
+    }
+]
+

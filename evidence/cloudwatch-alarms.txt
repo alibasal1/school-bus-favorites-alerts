@@ -1,0 +1,11 @@
+$ aws cloudwatch describe-alarms --query 'MetricAlarms[].{Name:AlarmName,State:StateValue,Metric:MetricName,Threshold:Threshold,Period:Period}' --output table --profile floci
+------------------------------------------------------------------------------------------------------------------
+|                                                 DescribeAlarms                                                 |
++-------------------------------------+------------------------------------------+---------+--------+------------+
+|               Metric                |                  Name                    | Period  | State  | Threshold  |
++-------------------------------------+------------------------------------------+---------+--------+------------+
+|  Errors                             |  favorites-alerts-lambda-errors          |  300    |  OK    |  1.0       |
+|  favorites-alerts-security-denied   |  favorites-alerts-security-denied-alarm  |  300    |  OK    |  5.0       |
+|  ApproximateNumberOfMessagesVisible |  favorites-alerts-dlq-not-empty          |  300    |  OK    |  1.0       |
++-------------------------------------+------------------------------------------+---------+--------+------------+
+
