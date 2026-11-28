@@ -14,7 +14,7 @@ This repo holds one backend service only. It covers: favorites (My stops), alert
 |---|---|---|
 | `school-bus-frontend` | React app (all pages) | Whole team |
 | `school-bus-route-stop` | Route & Stop API | Yehia |
-| `school-bus-schedule-arrival` | Schedule & Arrival API + Signup / Login | Ahmed |
+| [`school-bus-ahmedservice`](https://github.com/ACode00/school-bus-ahmedservice) | Schedule & Arrival API + Signup / Login | Ahmed |
 | `school-bus-favorites-alerts` | Favorites & Alerts API | Ali |
 
 ## Why DynamoDB
@@ -82,6 +82,34 @@ db/            dynamo.js (one DynamoDB client), tables.js, pages.js
 scripts/       tables, test data and test logins for Floci
 infra/         deploy.sh, IAM policy, sample events
 ```
+
+## Run it yourself
+
+For examiners: these steps run this service alone on your PC. On Windows use Git Bash.
+
+1. **Install the tools:** Node.js 20 or newer, Docker Desktop, the AWS CLI v2, and Floci
+   (the Floci image is pulled by Docker in the next step). Then make an AWS CLI profile
+   for Floci (Floci accepts these dummy keys; never use real AWS keys here):
+   ```
+   aws configure set aws_access_key_id test --profile floci
+   aws configure set aws_secret_access_key test --profile floci
+   aws configure set region us-east-1 --profile floci
+   aws configure set endpoint_url http://localhost:4566 --profile floci
+   docker compose -f infra/floci/docker-compose.yml up -d     # starts Floci on port 4566
+   ```
+2. **Settings:** `cp .env.example .env`, then fill it in. Each line has a comment. The only
+   value you must add is `CALENDARIFIC_API_KEY` (free key from https://calendarific.com).
+3. **Deploy:** `npm install`, then `bash infra/deploy.sh`. It builds every AWS part on Floci
+   and prints the API address. Open `<address>/api/health`: you see `"runtime":"lambda"`.
+4. **Seed data:** `node scripts/seed-floci.js` (test routes, stops and trips, only if Routes is
+   empty), then `node scripts/make-test-sessions.js` (4 test logins; the tokens go to
+   `../test-tokens.txt`, outside the repo).
+5. **Tests:** `npm test` (no Floci needed: the tests use an in-memory DynamoDB).
+6. **The whole app** (frontend plus all three services): follow "Run the whole app" in
+   [school-bus-frontend](https://github.com/alibasal1/school-bus-frontend#run-the-whole-app).
+
+In Git Bash, put `MSYS_NO_PATHCONV=1` before AWS CLI commands with a path that starts
+with `/` (for example `MSYS_NO_PATHCONV=1 aws logs tail /aws/lambda/favorites-alerts-api`).
 
 ## Run on Floci (Lab 7)
 
